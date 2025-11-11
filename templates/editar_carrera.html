@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Editar Carrera{% endblock %}
+{% block content %}
+
+<h3>Editar Carrera</h3>
+
+<form action="/carreras/actualizar/{{ carrera[0] }}" method="POST" class="row g-3">
+    <div class="col-md-4"><input class="form-control" name="nombre" value="{{ carrera[1] }}" required></div>
+    <div class="col-md-2"><button class="btn btn-primary">Guardar</button></div>
+</form>
+
+{% endblock %}

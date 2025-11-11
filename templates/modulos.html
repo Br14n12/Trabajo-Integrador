@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Módulos{% endblock %}
+{% block content %}
+
+<h3>Módulos</h3>
+
+<form action="/modulos/agregar" method="POST" class="row g-3">
+    <div class="col-md-3">
+        <input class="form-control" name="nombre" placeholder="Nombre del módulo" required>
+    </div>
+
+    <div class="col-md-3">
+        <select class="form-select" name="asignatura_id" required>
+            <option value="">Seleccione una asignatura</option>
+            {% for a in asignaturas %}
+            <option value="{{ a[0] }}">{{ a[1] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-1">
+        <button class="btn btn-success" style="border-radius: 8px;">Agregar</button>
+    </div>
+</form>
+
+<hr>
+
+<table class="table table-striped table-hover table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th><th>Módulo</th><th>Asignatura</th><th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for m in modulos %}
+        <tr>
+            <td>{{ m[0] }}</td>
+            <td>{{ m[1] }}</td>
+            <td>{{ m[2] }}</td>
+            <td>
+                <a class="btn btn-warning btn-sm" href="/modulos/editar/{{ m[0] }}">Editar</a>
+                <a class="btn btn-danger btn-sm" href="/modulos/eliminar/{{ m[0] }}">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

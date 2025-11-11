@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Editar Asignatura{% endblock %}
+{% block content %}
+
+<h3>Editar Asignatura</h3>
+
+<form action="/asignaturas/actualizar/{{ asignatura[0] }}" method="POST" class="row g-3">
+    <div class="col-md-4"><input class="form-control" name="nombre" value="{{ asignatura[1] }}" required></div>
+    <div class="col-md-1"><button class="btn btn-primary">Guardar</button></div>
+</form>
+
+{% endblock %}

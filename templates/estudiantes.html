@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Estudiantes{% endblock %}
+{% block content %}
+
+<h3>Estudiantes</h3>
+
+<form action="/estudiantes/agregar" method="POST" class="row g-3">
+    <div class="col-md-3"><input class="form-control" name="nombre" placeholder="Nombre" required></div>
+    <div class="col-md-3"><input class="form-control" name="apellido" placeholder="Apellido" required></div>
+    <div class="col-md-3"><input class="form-control" name="email" placeholder="Email" required></div>
+    <div class="col-md-2"><input class="form-control" name="legajo" placeholder="Legajo" required></div>
+    <div class="col-md-2"><input class="form-control" name="dni" placeholder="DNI" required></div>
+    <div class="col-md-1"><button class="btn btn-success" style="border-radius: 8px;">Agregar</button></div>
+</form>
+
+<hr>
+
+<table class="table table-striped table-hover table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th><th>Nombre</th><th>Email</th><th>Legajo</th><th>DNI</th><th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for e in estudiantes %}
+        <tr>
+            <td>{{ e[0] }}</td>   <!-- id -->
+            <td>{{ e[1] }} {{ e[2] }}</td> <!-- nombre apellido -->
+            <td>{{ e[3] }}</td>   <!-- email -->
+            <td>{{ e[4] }}</td>   <!-- legajo -->
+            <td>{{ e[5] }}</td>   <!-- dni -->
+            <td>
+                <a class="btn btn-warning btn-sm" href="/estudiantes/editar/{{ e[0] }}">Editar</a>
+                <a class="btn btn-danger btn-sm" href="/estudiantes/eliminar/{{ e[0] }}">Eliminar</a>
+                <a class="btn btn-info btn-sm" href="/estudiantes/asignaturas/{{ e[0] }}">Asignaturas</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

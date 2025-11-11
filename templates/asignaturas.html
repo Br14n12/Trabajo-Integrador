@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Asignaturas{% endblock %}
+{% block content %}
+
+<h3>Asignaturas</h3>
+
+<form action="/asignaturas/agregar" method="POST" class="row g-3">
+    <div class="col-md-4"><input class="form-control" name="nombre" placeholder="Nombre de Asignatura" required></div>
+    <div class="col-md-1"><button class="btn btn-success" style="border-radius: 8px;">Agregar</button></div>
+</form>
+
+<hr>
+
+<table class="table table-striped table-hover table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th><th>Nombre</th><th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in asignaturas %}
+        <tr>
+            <td>{{ a[0] }}</td>
+            <td>{{ a[1] }}</td>
+            <td>
+                <a class="btn btn-warning btn-sm" href="/asignaturas/editar/{{ a[0] }}">Editar</a>
+                <a class="btn btn-danger btn-sm" href="/asignaturas/eliminar/{{ a[0] }}">Eliminar</a>
+                <a class="btn btn-info btn-sm" href="/asignaturas/asignar/{{ a[0] }}">Personas</a>
+                <a class="btn btn-secondary btn-sm" href="/asignaturas/profesores/{{ a[0] }}">Profesores</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

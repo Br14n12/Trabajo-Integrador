@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Editar Módulo{% endblock %}
+{% block content %}
+
+<h3>Editar Módulo</h3>
+
+<form action="/modulos/actualizar/{{ modulo[0] }}" method="POST" class="row g-3">
+    <div class="col-md-3">
+        <input class="form-control" name="nombre" value="{{ modulo[1] }}" required>
+    </div>
+
+    <div class="col-md-3">
+        <select class="form-select" name="asignatura_id" required>
+            {% for a in asignaturas %}
+            <option value="{{ a[0] }}" {% if a[0] == modulo[2] %}selected{% endif %}>{{ a[1] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button class="btn btn-primary">Guardar</button>
+    </div>
+</form>
+
+{% endblock %}

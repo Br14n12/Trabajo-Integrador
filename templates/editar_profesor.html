@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Editar Profesor{% endblock %}
+{% block content %}
+
+<h3>Editar Profesor</h3>
+
+<form action="/profesores/actualizar/{{ profesor[0] }}" method="POST" class="row g-3">
+    <div class="col-md-3"><input class="form-control" name="nombre" value="{{ profesor[1] }}" required></div>
+    <div class="col-md-3"><input class="form-control" name="apellido" value="{{ profesor[2] }}" required></div>
+    <div class="col-md-3"><input class="form-control" name="email" value="{{ profesor[3] }}" required></div>
+    <div class="col-md-2"><input class="form-control" name="cuil" value="{{ profesor[4] }}" required></div>
+    <div class="col-md-2"><input class="form-control" type="date" name="fecha_ingreso" value="{{ profesor[5] }}" required></div>
+    <div class="col-md-2"><button class="btn btn-primary">Guardar</button></div>
+</form>
+
+{% endblock %}

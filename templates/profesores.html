@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Profesores{% endblock %}
+{% block content %}
+
+<h3>Profesores</h3>
+
+<form action="/profesores/agregar" method="POST" class="row g-3">
+    <div class="col-md-3"><input class="form-control" name="nombre" placeholder="Nombre"></div>
+    <div class="col-md-3"><input class="form-control" name="apellido" placeholder="Apellido"></div>
+    <div class="col-md-3"><input class="form-control" name="email" placeholder="Email"></div>
+    <div class="col-md-2"><input class="form-control" name="cuil" placeholder="CUIL"></div>
+    <div class="col-md-2"><input class="form-control" name="fecha_ingreso" type="date"></div>
+    <div class="col-md-2"><button class="btn btn-success" style="border-radius: 8px;">Agregar</button></div>
+</form>
+
+<hr>
+
+<table class="table table-striped table-hover table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th><th>Nombre</th><th>Email</th><th>CUIL</th><th>Ingreso</th><th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in profesores %}
+        <tr>
+            <td>{{ p[0] }}</td>
+            <td>{{ p[1] }} {{ p[2] }}</td>
+            <td>{{ p[3] }}</td>
+            <td>{{ p[4] }}</td>
+            <td>{{ p[5] }}</td>
+            <td>
+                <a class="btn btn-warning btn-sm" href="/profesores/editar/{{ p[0] }}">Editar</a>
+                <a class="btn btn-danger btn-sm" href="/profesores/eliminar/{{ p[0] }}">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

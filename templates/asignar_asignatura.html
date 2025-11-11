@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Asignar Personas{% endblock %}
+{% block content %}
+
+<h3>Asignar profesores y estudiantes a: {{ asignatura[1] }}</h3>
+
+<hr>
+
+<h4>Profesores</h4>
+<form action="/asignaturas/asignar/profesor/{{ asignatura[0] }}" method="POST" class="row g-3">
+    <div class="col-md-4">
+        <select class="form-select" name="profesor_id" required>
+            {% for p in profesores %}
+            <option value="{{ p[0] }}" {% if p[0] in profes_asignados %}disabled{% endif %}>
+                {{ p[1] }} {{ p[2] }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2"><button class="btn btn-success" style="border-radius: 8px;">Agregar profesor</button></div>
+</form>
+
+<hr>
+
+<h4>Estudiantes</h4>
+<form action="/asignaturas/asignar/estudiante/{{ asignatura[0] }}" method="POST" class="row g-3">
+    <div class="col-md-4">
+        <select class="form-select" name="estudiante_id" required>
+            {% for e in estudiantes %}
+            <option value="{{ e[0] }}" {% if e[0] in est_asignados %}disabled{% endif %}>
+                {{ e[1] }} {{ e[2] }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2"><button class="btn btn-success" style="border-radius: 8px;">Agregar estudiante</button></div>
+</form>
+
+{% endblock %}

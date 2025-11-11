@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Carreras{% endblock %}
+{% block content %}
+
+<h3>Carreras</h3>
+
+<form action="/carreras/agregar" method="POST" class="row g-3">
+    <div class="col-md-4"><input class="form-control" name="nombre" placeholder="Nombre de la carrera" required></div>
+    <div class="col-md-2"><button class="btn btn-success" style="border-radius: 8px;">Agregar</button></div>
+</form>
+
+<hr>
+
+<table class="table table-striped table-hover table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th><th>Nombre</th><th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in carreras %}
+        <tr>
+            <td>{{ c[0] }}</td>
+            <td>{{ c[1] }}</td>
+            <td>
+                <a class="btn btn-warning btn-sm" href="/carreras/editar/{{ c[0] }}">Editar</a>
+                <a class="btn btn-danger btn-sm" href="/carreras/eliminar/{{ c[0] }}">Eliminar</a>
+                <a class="btn btn-info btn-sm" href="/carreras/asignaturas/{{ c[0] }}">Asignaturas</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Seleccionar profesor{% endblock %}
+{% block content %}
+
+<h3>Seleccioná profesor para la asignatura: {{ asignatura[0] }}</h3>
+
+<table class="table table-striped table-hover table-bordered">
+    <thead>
+        <tr><th>Profesor</th><th>Ver estudiantes</th></tr>
+    </thead>
+    <tbody>
+        {% for p in profesores %}
+        <tr>
+            <td>{{ p[1] }} {{ p[2] }}</td>
+            <td><a class="btn btn-info btn-sm" href="/asignaturas/estudiantes/{{ asignatura_id }}/{{ p[0] }}">Ver</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
